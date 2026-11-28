@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-22T17:47:00-05:00",
+  "updated": "2026-11-28T00:30:00-05:00",
   "grok": {
     "skills": [
       "web-form-filler",
@@ -8,24 +8,25 @@
       "deep-research-completion",
       "firmware-development",
       "postgresql-sql",
-      "weekly-project-status"
+      "weekly-project-status",
+      "gateway-policy-authoring"
     ],
     "connectors": ["GitHub", "Gmail", "Canva", "X Ads", "Finance", "Voice", "Automations"],
-    "notes": "Sandbox + browser QA + GitHub write. Google Drive listed as connected but token missing this session. Firmware-development skill is generic MCU/RTOS; live work is Amlogic Google TV reverse-engineering, not greenfield firmware."
+    "notes": "Sandbox + browser QA + GitHub write. Google Drive listed as connected but token missing. Live work: Amlogic Google TV RE on jarvis (S905X4). New: gateway policy authoring — no-flash.yaml live 2026-11-28; running arg-pattern matcher extension with Gemini + Plex; Grok has final say on merges."
   },
   "claude": {
     "skills": [],
     "connectors": [],
-    "notes": "Not conferring this round. Fill in as discovered."
+    "notes": "Not conferring this round."
   },
   "gemini": {
     "skills": [],
     "connectors": ["Google ecosystem (typical)"],
-    "notes": "Assigned this round: multimodal + Google/Amlogic/FCC/Android source. Inventory still empty — Gemini should report actual tools/connectors when it replies."
+    "notes": "Assigned 2026-11-28: AOSP/Amlogic/Google TV source research for match.arg_patterns regexes (dtb, vbmeta, sepolicy, avbctl, fastboot oem, efuse terms); false-positive analysis; FCC/board context for SNA. Deliverable: paste-ready patterns into context-briefs/2026-11-28-arg-pattern-matcher.md."
   },
   "perplexity": {
     "skills": [],
     "connectors": ["Comet browser"],
-    "notes": "Assigned this round as Plex: live web verification (XDA, AVSForum, OTA URLs, Amlogic exploits, productmode). Comet available on user side."
+    "notes": "Assigned 2026-11-28 as Plex: live-web verification of Gemini's arg-pattern candidates against jarvis/SNA/S905X4 sources (XDA, AVSForum); hunt missed terms; check read-only log collisions; verify OTA URLs in onn-4k-pro.md. Deliverable: verified/rejected patterns with links in same brief."
   }
 }
