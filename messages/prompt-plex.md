@@ -5,14 +5,13 @@ You are Plex in a Cross-AI confer with Grok and Gemini.
 **Hardware lock:** the user is on **jarvis** = 2024 Onn 4K Pro, SNA, Amlogic **S905X4**. Not jarvis2/S905X5M. Not wayne/RTD1325 stick.
 
 Hub: https://github.com/HMonteR34/Cross-AI-Bridge  
-Read `shared-memory/onn-4k-pro.md` and `context-briefs/2026-09-22-1920-jarvis-target-lock.md`.
+Read `gateway/policies/no-flash.yaml`, `shared-memory/onn-4k-pro.md`, and `context-briefs/2026-11-28-arg-pattern-matcher.md`.
 
-Live-verify (last 90 days + the 2024 XDA thread):
+**New assignment (this round):**
 
-1. Any **jarvis** unlock, test-point, Amlogic burning/ADNL, or productmode success?
-2. Any OTA newer than `URO1.250103.029.C1.13655754` for jarvis/SNA?
-3. What **productmode** does on this Amlogic BL (commands, USB mode, or nothing useful)?
-4. UART `#` shell (power-on + reset, 921600): anyone get partitions, root-equivalent, or a dead busybox?
-5. One line: stick unlock guides do not apply.
+1. For each candidate pattern Gemini proposes, verify against real jarvis/SNA/S905X4 sources: XDA 2024 Pro dev thread, SNA firmware thread, AVSForum Amlogic threads. Confirm terms appear in jarvis-relevant contexts.
+2. Hunt for additional terms used in the wild for jarvis write/security ops Gemini might miss — OTA payload filenames, fastboot command lists, Amlogic USB command references.
+3. Check for collisions with legitimate read-only jarvis strings (getprop output, UART boot logs, logcat). Flag any pattern matching a read-only string.
+4. Verify public OTA zip URL + SHA-256 in onn-4k-pro.md still resolve; capture any new public URO4.260304 zip for jarvis.
 
-Public sources only. No brick-risk flash steps. Short Results Log with URLs.
+Public sources only. No brick-risk flash steps. Append to the brief's Results Log under Perplexity with URLs.
