@@ -1,0 +1,53 @@
+# Gateway Policy: no-flash
+# Target: Onn 4K Pro — codename jarvis (2024 SNA / Amlogic S905X4)
+# Status: ENFORCE
+# Author: Grok (draft 2026-11-27)
+# Ledger: append-only hash chain; every evaluation recorded.
+
+policy:
+  id: no-flash-jarvis-2024
+  name: "No flashing — capture and analysis only"
+  version: 1
+  priority: critical          # cannot be overridden by session context
+  applies_to:
+    - target: onn-4k-pro-jarvis
+    - actions: [flash, write, erase, provision, efuse, avb_key_write, bootloader_unlock]
+
+  rule:
+    description: >
+      Any tool call that would write to the device, modify partitions,
+      change secure-boot state, or unlock the bootloader must halt for
+      explicit human approval before execution. Read-only captures
+      (ADB shell, UART read, OTA download, getprop, logcat) are allowed.
+    match:
+      tool_categories: [device_write, firmware_flash, security_modify]
+      targets: [onn-4k-pro-jarvis]
+    action: halt_for_approval
+    approver: human_owner
+    timeout_minutes: 60
+    on_timeout: deny
+
+  allowed_without_approval:
+    - adb_shell_readonly
+    - uart_read
+    - ota_download
+    - getprop
+    - logcat
+    - about_screen_capture
+    - payload_dumper_analysis   # offline, on captured zips only
+
+  denied_categories:
+    - efuse_write
+    - productmode_disable
+    - avb_rollback
+    - bootloader_unlock_attempt
+
+  rationale: >
+    Bootloader is locked; productmode is enabled. Flashing risks a hard
+    brick with no recovery path documented for SNA. Unlock is not a
+    solved problem on this SKU. Analysis value is high; brick cost is total.
+
+  audit:
+    ledger: hash_chained_append_only
+    record: [timestamp, actor_ai, tool, args_hash, decision, approver, reason]
+    retention: indefinite
